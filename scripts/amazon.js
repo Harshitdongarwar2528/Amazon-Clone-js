@@ -85,7 +85,13 @@ document.querySelectorAll('.js-add-to-cart')
   });
   }
 
- 
-  console.log(cart);
+  let cartQuantiity =0;
+  cart.forEach((item)=> {
+    cartQuantiity += item.quantity;
+  });
+
+  document.querySelector('.js-cart-quantity')
+  .innerHTML = cartQuantiity;
+  
   });
 });

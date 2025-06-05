@@ -1,6 +1,6 @@
 import { cart,removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
-import { foramtCurrency } from "./utils/money.js";
+import { formatCurrency } from "./utils/money.js";
 
 
 let cartSummaryHTML = '';
@@ -34,7 +34,7 @@ cart.forEach((cartItem) => {
                ${matchingProduct.name}
             </div>
             <div class="product-price">
-                $${foramtCurrency(matchingProduct.priceCents)}
+                $${forCurrency(matchingProduct.priceCents)}
             </div>
             <div class="product-quantity">
                 <span>

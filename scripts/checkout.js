@@ -16,7 +16,15 @@ cart.forEach((cartItem) => {
             matchingProduct = product;
         }
     });
-    
+    // if (!matchingProduct) {
+    //     console.warn(`Product with ID ${productId} not found.`);
+    //     return;
+    // }
+    if (!matchingProduct) {
+    removeFromCart(productId); // Remove invalid item from cart from deep seek was giving error 
+    return;
+}
+
     
     cartSummaryHTML += `
     <div class="cart-item-container 
@@ -43,7 +51,8 @@ cart.forEach((cartItem) => {
                 <span class="update-quantity-link link-primary">
                 Update
                 </span>
-                <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
+                <span class="delete-quantity-link link-primary js-delete-link" 
+                     data-product-id="${matchingProduct.id}">
                 Delete
                 </span>
             </div>

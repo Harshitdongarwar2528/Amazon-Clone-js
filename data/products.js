@@ -1,24 +1,23 @@
-import {formatCurrency} from '../scripts/utils/money.js';
-export function getProduct(productId){
-      let matchingProduct;
+import { formatCurrency } from "../scripts/utils/money.js";
+export function getProduct(productId) {
+  let matchingProduct;
 
-        products.forEach ((product) => {
-            if (product.id === productId) {
-                  matchingProduct = product;
-                }
-          });
-          return matchingProduct;
-} 
+  products.forEach((product) => {
+    if (product.id === productId) {
+      matchingProduct = product;
+    }
+  });
+  return matchingProduct;
+}
 
 class Product {
-
   id;
   image;
   name;
   rating;
   priceCents;
 
-  constructor (prodcutDetails) {
+  constructor(prodcutDetails) {
     this.id = prodcutDetails.id;
     this.image = prodcutDetails.image;
     this.name = prodcutDetails.name;
@@ -29,27 +28,24 @@ class Product {
   getStarsUrl() {
     return `images/ratings/rating-${this.rating.stars * 10}.png`;
   }
-  getPrice(){
+  getPrice() {
     return `$${formatCurrency(this.priceCents)}`;
   }
 
   extraInfoHtml() {
-    return '';
+    return "";
+  }
 }
-}
-
-
 
 class Clothing extends Product {
- sizeChartLink;
+  sizeChartLink;
 
- constructor (prodcutDetails) {
+  constructor(prodcutDetails) {
+    super(prodcutDetails);
+    this.sizeChartLink = prodcutDetails.sizeChartLink;
+  }
 
-  super(prodcutDetails);
-  this.sizeChartLink = prodcutDetails.sizeChartLink;
- }
-
-  extraInfoHtml(){
+  extraInfoHtml() {
     //super.extraInfoHtml();
     return `
      <a href="${this.sizeChartLink}" target= "_blank">
@@ -89,7 +85,28 @@ const object3 = {
 object3.method();
 */
 
-console.log(this);
+export let products = [];
+
+export function loadProducts(fun) {
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener("load", () => {
+    products = JSON.parse(xhr.response).map((prodcutDetails) => {
+      if (prodcutDetails.type === "clothing") {
+        return new Clothing(prodcutDetails);
+      }
+      return new Product(prodcutDetails);
+    });
+
+    console.log('load products');
+    fun();
+  });
+  xhr.open("GET", "https://supersimplebackend.dev/products");
+  xhr.send();
+}
+
+
+/*
 
 export const products = [
   {
@@ -756,3 +773,4 @@ export const products = [
   }
   return new Product(prodcutDetails);
 });
+*/

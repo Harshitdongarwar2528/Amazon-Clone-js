@@ -1,4 +1,5 @@
 import { formatCurrency } from "../scripts/utils/money.js";
+
 export function getProduct(productId) {
   let matchingProduct;
 
@@ -7,6 +8,7 @@ export function getProduct(productId) {
       matchingProduct = product;
     }
   });
+
   return matchingProduct;
 }
 
@@ -17,17 +19,18 @@ class Product {
   rating;
   priceCents;
 
-  constructor(prodcutDetails) {
-    this.id = prodcutDetails.id;
-    this.image = prodcutDetails.image;
-    this.name = prodcutDetails.name;
-    this.rating = prodcutDetails.rating;
-    this.priceCents = prodcutDetails.priceCents;
+  constructor(productDetails) {
+    this.id = productDetails.id;
+    this.image = productDetails.image;
+    this.name = productDetails.name;
+    this.rating = productDetails.rating;
+    this.priceCents = productDetails.priceCents;
   }
 
   getStarsUrl() {
     return `images/ratings/rating-${this.rating.stars * 10}.png`;
   }
+
   getPrice() {
     return `$${formatCurrency(this.priceCents)}`;
   }
@@ -40,103 +43,114 @@ class Product {
 class Clothing extends Product {
   sizeChartLink;
 
-  constructor(prodcutDetails) {
-    super(prodcutDetails);
-    this.sizeChartLink = prodcutDetails.sizeChartLink;
+  constructor(productDetails) {
+    super(productDetails);
+    this.sizeChartLink = productDetails.sizeChartLink;
   }
 
   extraInfoHtml() {
-    //super.extraInfoHtml();
     return `
-     <a href="${this.sizeChartLink}" target= "_blank">
-      Size Chart
-     </a>
+      <a href="${this.sizeChartLink}" target="_blank">
+        Size Chart
+      </a>
     `;
   }
 }
-/*
-const date = new Date();
-console.log(date);
-console.log(date.toLocaleTimeString());
-*/
 
-/*
-console.log(this);
-
-const object2 = {
-  a: 2,
-  b: this.a
-};
-*/
-
-/*
-function logThis() {
-  console.log(this);
-}
-logThis();
-logThis.call('hello');
-
-this
-const object3 = {
-  method: () => {
-    console.log(this);
+class Appliance extends Product {
+  constructor(productDetails) {
+    super(productDetails);
   }
-};
-object3.method();
-*/
+
+  extraInfoHtml() {
+    return `
+      <a href="images/appliance-instructions.png" target="_blank" class="extra-info-link">
+        Instructions
+      </a>
+      <a href="images/appliance-warranty.png" target="_blank" class="extra-info-link">
+        Warranty
+      </a>
+    `;
+  }
+}
 
 export let products = [];
 
+// --- FETCH VERSION ---
 export function loadProductsFetch() {
-  const promise = fetch(
-    "https://supersimplebackend.dev/products"
-  ).then((response) => {
-    return response.json()
-  }).then((productsData) => {
-        products = productsData.map((prodcutDetails) => {
-          if (prodcutDetails.type === "clothing") {
-            return new Clothing(prodcutDetails);
-          }
-          return new Product(prodcutDetails);
-        });
+  const promise = fetch("https://supersimplebackend.dev/products")
+    .then((response) => response.json())
+    .then((productsData) => {
+      products = productsData.map((productDetails) => {
+        // Clothing (explicit type)
+        if (productDetails.type === "clothing") {
+          return new Clothing(productDetails);
+        }
 
-    console.log('load products');
-    
-  }).catch ((error) => {
-    console.log('unexpected error. please try again later.')
-  });
+        // Detect appliances dynamically via keywords
+        if (
+          productDetails.keywords &&
+          productDetails.keywords.some((kw) =>
+            ["appliances", "toaster", "coffeemaker", "blender", "kettle"].includes(
+              kw.toLowerCase()
+            )
+          )
+        ) {
+          return new Appliance(productDetails);
+        }
+
+        // Default product
+        return new Product(productDetails);
+      });
+
+      console.log("Products loaded successfully");
+    })
+    .catch(() => {
+      console.log("Unexpected error. Please try again later.");
+    });
+
   return promise;
 }
 
-
-
-// loadProductsFetch().then(() => {
-//   console.log('next Step')
-// });
-
-
+// --- XHR VERSION ---
 export function loadProducts(fun) {
   const xhr = new XMLHttpRequest();
 
   xhr.addEventListener("load", () => {
-    products = JSON.parse(xhr.response).map((prodcutDetails) => {
-      if (prodcutDetails.type === "clothing") {
-        return new Clothing(prodcutDetails);
+    const data = JSON.parse(xhr.response);
+
+    products = data.map((productDetails) => {
+      if (productDetails.type === "clothing") {
+        return new Clothing(productDetails);
       }
-      return new Product(prodcutDetails);
+
+      if (
+        productDetails.keywords &&
+        productDetails.keywords.some((kw) =>
+          ["appliances", "toaster", "coffeemaker", "blender", "kettle"].includes(
+            kw.toLowerCase()
+          )
+        )
+      ) {
+        return new Appliance(productDetails);
+      }
+
+      return new Product(productDetails);
     });
 
-    console.log('load products');
+    console.log("Products loaded");
     fun();
   });
 
-  xhr.addEventListener('error', (error) => {
-    console.log('unexpected error. please try again later.')
-  })
+  xhr.addEventListener("error", () => {
+    console.log("Unexpected error. Please try again later.");
+  });
 
   xhr.open("GET", "https://supersimplebackend.dev/products");
   xhr.send();
 }
+
+
 
 
 /*

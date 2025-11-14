@@ -147,3 +147,112 @@
   width: 26px;
   text-align: center;
 }
+/* HERO SECTION */
+.hero-section {
+  margin-top: 60px;
+  height: 350px;
+  background-image: url("../images/hero-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.hero-btn {
+  background: #febd69;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 6px;
+  color: black;
+  font-weight: 600;
+}
+
+.hero-btn:hover {
+  background: #f3a847;
+}
+/* GRID LINES OVERLAY – Yellow Amazon-style */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+      linear-gradient(rgba(254, 189, 105, 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(254, 189, 105, 0.3) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none; /* so it doesn't block clicks */
+}
+
+
+/* FOOTER */
+.footer {
+  background: #232f3e;
+  color: white;
+  padding-top: 40px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding-bottom: 30px;
+}
+
+.footer-column {
+  min-width: 200px;
+  margin-bottom: 20px;
+}
+
+.footer-column h4 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.footer-column a {
+  display: block;
+  color: #ddd;
+  margin: 5px 0;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-column a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  background: #131a22;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.footer-logo {
+  width: 100px;
+  margin-bottom: 10px;
+}

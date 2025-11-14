@@ -1,52 +1,66 @@
+/* MAIN CONTAINER */
 .main {
-  max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 30px;
-  padding-right: 30px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 900px;
+  margin: 100px auto 100px auto;
+  padding: 0 30px;
+  font-family: Roboto, Arial, sans-serif;
+  color: #111;
 }
 
+/* BACK LINK */
 .back-to-orders-link {
   display: inline-block;
   margin-bottom: 30px;
+  color: #0073bb;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
 }
 
+.back-to-orders-link:hover {
+  color: #febd69; /* Amazon yellow hover */
+}
+
+/* DELIVERY DATE & PRODUCT INFO */
 .delivery-date {
-  font-size: 25px;
+  font-size: 28px;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  color: #111;
 }
 
 .product-info {
-  margin-bottom: 3px;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #333;
 }
 
+/* PRODUCT IMAGE */
 .product-image {
   max-width: 150px;
   max-height: 150px;
-  margin-top: 25px;
-  margin-bottom: 50px;
+  margin: 20px 0 40px 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: block;
 }
 
+/* PROGRESS LABELS */
 .progress-labels-container {
   display: flex;
   justify-content: space-between;
   font-size: 20px;
   font-weight: 500;
   margin-bottom: 15px;
+  color: #555;
 }
 
-.current-status {
-  color: rgb(6, 125, 98);
+.progress-labels-container .progress-label.current-status {
+  color: #febd69; /* Amazon yellow for current step */
+  font-weight: 700;
 }
 
+/* MOBILE ADJUSTMENTS FOR LABELS */
 @media (max-width: 575px) {
   .progress-labels-container {
     font-size: 16px;
@@ -56,26 +70,75 @@
 @media (max-width: 450px) {
   .progress-labels-container {
     flex-direction: column;
-    margin-bottom: 5px;
+    gap: 5px;
+    margin-bottom: 10px;
   }
-
+  
   .progress-label {
     margin-bottom: 3px;
   }
 }
 
+/* PROGRESS BAR */
 .progress-bar-container {
   height: 25px;
   width: 100%;
-
-  border: 1px solid rgb(200, 200, 200);
+  border: 1px solid #ccc;
   border-radius: 50px;
   overflow: hidden;
+  background-color: #f0f0f0;
+  margin-bottom: 30px;
 }
 
 .progress-bar {
   height: 100%;
-  background-color: green;
+  background-color: #febd69; /* Amazon yellow */
   border-radius: 50px;
-  width: 50%;
+  width: 50%; /* dynamically update via JS */
+  transition: width 0.4s ease-in-out;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* OPTIONAL CARD STYLE FOR PRODUCT INFO */
+.product-card {
+  background-color: #fff;
+  border: 1px solid #e1e4e8;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 40px;
+}
+
+/* BUTTONS (if any, like back or cancel) */
+.button-primary {
+  background-color: #febd69;
+  color: #111;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.button-primary:hover {
+  background-color: #f3a847;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.button-secondary {
+  background-color: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.button-secondary:hover {
+  background-color: #f7f8fa;
+  transform: translateY(-2px);
 }

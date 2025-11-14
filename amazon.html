@@ -3,35 +3,31 @@
   <head>
     <title>Amazon Project</title>
 
-    <!-- This code is needed for responsive design to work.
-      (Responsive design = make the website look good on
-      smaller screen sizes like a phone or a tablet). -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Load a font called Roboto from Google Fonts. -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <!-- Here are the CSS files for this page. -->
+    <!-- CSS -->
     <link rel="stylesheet" href="styles/shared/general.css">
     <link rel="stylesheet" href="styles/shared/amazon-header.css">
     <link rel="stylesheet" href="styles/pages/amazon.css">
   </head>
+
   <body>
+    <!-- HEADER -->
     <div class="amazon-header">
       <div class="amazon-header-left-section">
         <a href="amazon.html" class="header-link">
-          <img class="amazon-logo"
-            src="images/amazon-logo-white.png">
-          <img class="amazon-mobile-logo"
-            src="images/amazon-mobile-logo-white.png">
+          <img class="amazon-logo" src="images/amazon-logo-white.png">
+          <img class="amazon-mobile-logo" src="images/amazon-mobile-logo-white.png">
         </a>
       </div>
 
       <div class="amazon-header-middle-section">
         <input class="search-bar" type="text" placeholder="Search">
-
         <button class="search-button">
           <img class="search-icon" src="images/icons/search-icon.png">
         </button>
@@ -42,7 +38,6 @@
           <span class="returns-text">Returns</span>
           <span class="orders-text">& Orders</span>
         </a>
-
         <a class="cart-link header-link" href="checkout.html">
           <img class="cart-icon" src="images/icons/cart-icon.png">
           <div class="cart-quantity js-cart-quantity">0</div>
@@ -50,11 +45,54 @@
         </a>
       </div>
     </div>
-    
-    <div class="main">
-      <div class="products-grid  js-products-grid">
-       
-    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-grid"></div> 
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Welcome to Amazon</h1>
+        <p>Your one-stop shop for everything.</p>
+        <a href="#products" class="hero-btn">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <main class="main">
+      <div id="products" class="products-grid js-products-grid"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-column">
+          <h4>Get to Know Us</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press Releases</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Make Money</h4>
+          <a href="#">Sell on Amazon</a>
+          <a href="#">Affiliate Program</a>
+          <a href="#">Advertise Your Products</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>Let Us Help You</h4>
+          <a href="#">Your Account</a>
+          <a href="#">Returns Centre</a>
+          <a href="#">Help</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <img src="images/amazon-logo-white.png" class="footer-logo">
+        <p>© 2024 Amazon Clone Project</p>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/amazon.js"></script>
   </body>
-  <script type="module" src="scripts/amazon.js"></script>
 </html>
